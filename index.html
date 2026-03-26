@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cesar & Jessenia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background: #f5f7fa;
+    text-align: center;
+    color: #4a5d73;
+}
+
+.section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease;
+    padding: 60px 20px;
+}
+
+.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero {
+    background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)),
+    url('foto1.jpg') center/cover;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 70px;
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 22px;
+    margin-top: 10px;
+}
+
+.circle-img {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 20px auto;
+    border: 5px solid #d9e2ec;
+}
+
+.circle-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.text {
+    max-width: 600px;
+    margin: auto;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.date {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.btn {
+    background: #bfa46f;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #a88d5c;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+<div class="hero">
+    <h1>C & J</h1>
+    <div class="subtitle">Nuestra boda</div>
+</div>
+
+<!-- FOTO + NOMBRES -->
+<div class="section">
+    <div class="circle-img">
+        <img src="foto1.jpg">
+    </div>
+    <h2>Cesar & Jessenia</h2>
+</div>
+
+<!-- MENSAJE -->
+<div class="section">
+    <div class="circle-img">
+        <img src="foto2.jpg">
+    </div>
+    <p class="text">
+        Porque son parte de nuestras vidas y es nuestro deseo que compartan con nosotros en este día tan especial.
+    </p>
+
+    <div class="date">
+        Sábado 2 de Mayo<br>
+        Iglesia de Santa Teresa
+    </div>
+</div>
+
+<!-- BOTÓN -->
+<div class="section">
+    <button class="btn" onclick="openModal()">Confirmar asistencia</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h3>Confirmar asistencia</h3>
+        <input type="text" placeholder="Nombre completo">
+        <input type="text" placeholder="Acompañantes (opcional)">
+        <button class="btn" onclick="closeModal()">Enviar</button>
+    </div>
+</div>
+
+<script>
+// ANIMACIÓN SCROLL
+const sections = document.querySelectorAll('.section');
+
+window.addEventListener('scroll', () => {
+    const trigger = window.innerHeight * 0.8;
+
+    sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+
+        if(top < trigger){
+            sec.classList.add('visible');
+        }
+    });
+});
+
+// MODAL
+function openModal(){
+    document.getElementById('modal').style.display = 'flex';
+}
+
+function closeModal(){
+    document.getElementById('modal').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
